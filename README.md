@@ -2,17 +2,16 @@
 
 Avisos de despliegue de GitHub Actions en Telegram: en un chat privado, un grupo o un canal.
 
-```text
-✅ owner/repo
+<p align="center">
+  <img src="docs/images/telegram-chat.png" width="48%" alt="Chat de Telegram en un iPhone con dos avisos del bot: un despliegue fallido y otro correcto, cada uno con repositorio, rama, autor, commit y enlace a la ejecución">
+  <img src="docs/images/telegram-notification.gif" width="48%" alt="Animación: el aviso llega a la pantalla de bloqueo del iPhone, se abre el chat de Telegram y entra un segundo mensaje">
+</p>
 
-Github repo: owner/repo
-Rama: main
-Autor: octocat
-Commit: 1a2b3c4
-Add login page
+<p align="center">
+  <img src="docs/images/deploy-flow.gif" width="97%" alt="Animación del recorrido: git push, GitHub, GitHub Actions, tu bot y tu iPhone">
+</p>
 
-Ver ejecución
-```
+<p align="center"><sub>Simulación con datos de ejemplo.</sub></p>
 
 El icono es ✅ si el despliegue termina bien y ❌ si falla o se cancela.
 
