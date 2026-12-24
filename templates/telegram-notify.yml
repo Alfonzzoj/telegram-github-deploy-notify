@@ -1,0 +1,55 @@
+name: Telegram notify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only access, used to get the commit title
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Replace this step with your real deploy steps
+      - name: Deploy
+        run: echo "Nothing to deploy yet"
+
+      - name: Notificar a Telegram
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ job.status }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          escape() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' <<< "$1"; }
+
+          if [ "$STATUS" = "success" ]; then ICON="✅"; else ICON="❌"; fi
+
+          # Title only; a lookup failure must not block the notification
+          TITLE=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}" \
+            --jq '.commit.message | split("\n")[0]') || TITLE="(sin título)"
+
+          printf -v TEXT '%s <b>%s</b>\n\n<b>Github repo:</b> <a href="%s">%s</a>\n<b>Rama:</b> %s\n<b>Autor:</b> %s\n<b>Commit:</b> <code>%s</code>\n%s\n\n<a href="%s">Ver ejecución</a>' \
+            "$ICON" "$(escape "$GITHUB_REPOSITORY")" \
+            "$REPO_URL" "$(escape "$GITHUB_REPOSITORY")" "$(escape "$GITHUB_REF_NAME")" \
+            "$(escape "$GITHUB_ACTOR")" "${GITHUB_SHA::7}" \
+            "$(escape "$TITLE")" "$RUN_URL"
+
+          RESPONSE=$(curl -sS --max-time 30 \
+            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "parse_mode=HTML" \
+            --data-urlencode "text=${TEXT}")
+
+          # Logs are public: print only the error, never the full response
+          if ! jq -e '.ok' <<< "$RESPONSE" > /dev/null; then
+            echo "Telegram error: $(jq -r '.description' <<< "$RESPONSE")"
+            exit 1
+          fi
