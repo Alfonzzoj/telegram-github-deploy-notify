@@ -1,6 +1,6 @@
 # Configuración manual
 
-Para configurar los avisos sin `setup.sh`. Primero [crea el bot](../README.md#1-crea-el-bot).
+Para configurar los avisos sin `setup.sh`. Primero [crea tu bot](../README.md#1-crea-tu-bot).
 
 ## 1. Prepara el chat
 

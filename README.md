@@ -16,6 +16,11 @@ Ver ejecución
 
 El icono es ✅ si el despliegue termina bien y ❌ si falla o se cancela.
 
+> [!IMPORTANT]
+> Este repositorio no incluye ningún bot compartido. Cada persona crea el suyo con [@BotFather](https://t.me/BotFather) y guarda su token en sus propios repositorios.
+
+**¿Usas un agente de IA?** Dale el texto de [prompt.md](prompt.md) y te guiará paso a paso.
+
 ## Requisitos
 
 - Una cuenta de Telegram
@@ -24,7 +29,7 @@ El icono es ✅ si el despliegue termina bien y ❌ si falla o se cancela.
 
 ## Inicio rápido
 
-### 1. Crea el bot
+### 1. Crea tu bot
 
 1. Abre [@BotFather](https://t.me/BotFather) y envía `/newbot`.
 2. Elige un nombre y un username que termine en `bot`.
@@ -33,6 +38,8 @@ El icono es ✅ si el despliegue termina bien y ❌ si falla o se cancela.
 ### 2. Vincula el chat
 
 ```bash
+git clone https://github.com/Alfonzzoj/telegram-github-deploy-notify.git
+cd telegram-github-deploy-notify
 ./setup.sh -r OWNER/REPO -t private
 ```
 
@@ -59,6 +66,7 @@ Sustituye el paso `Deploy` por tu despliegue y sube el cambio. Se ejecuta con ca
 
 ## Más información
 
+- [Prompt para agentes de IA](prompt.md)
 - [Configuración manual](docs/manual.md): sin el script
 - [Personalización](docs/personalizacion.md): imagen del bot, mensaje, rama y destino
 - [Solución de problemas](docs/problemas.md)
@@ -69,3 +77,7 @@ Sustituye el paso `Deploy` por tu despliegue y sube el cambio. Se ejecuta con ca
 - El script lee el token sin mostrarlo y no lo escribe en disco.
 - Si el envío falla, el log muestra solo el motivo, nunca la respuesta completa.
 - Si el token se filtra, revócalo en @BotFather con `/revoke` y ejecuta `setup.sh` otra vez.
+
+## Licencia
+
+[MIT](LICENSE)
