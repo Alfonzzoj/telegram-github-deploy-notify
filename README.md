@@ -43,7 +43,7 @@ cd telegram-github-deploy-notify
 ./setup.sh -r OWNER/REPO -t private
 ```
 
-1. Pega el token del paso 1. No se ve al pegarlo.
+1. Pega el token del paso 1.
 2. Vincula el chat según el destino:
 
    | Destino | Opción | Qué hacer |

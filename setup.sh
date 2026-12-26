@@ -67,7 +67,7 @@ Paso 1 de 3: token del bot
   Si aún no tienes bot, envía /newbot a @BotFather.
 
 HELP
-read -rsp "Pega el token y pulsa Enter (no se verá): " BOT_TOKEN; echo
+read -rsp "Pega el token y pulsa Enter: " BOT_TOKEN; echo
 [[ $BOT_TOKEN =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || die "eso no parece un token. Cópialo completo desde @BotFather: /mybots > tu bot > API Token."
 
 ME=$(tg getMe); require_ok "$ME"
@@ -89,10 +89,10 @@ case $KIND in
   channel)
     echo "1. Abre este enlace y añade el bot como administrador del canal:"
     echo "  https://t.me/$BOT?startchannel&admin=post_messages"
-    echo "2. Publica este mensaje en el canal (luego puedes borrarlo):"
+    echo "2. Publica este mensaje en el canal:"
     echo "  $CODE" ;;
 esac
-echo; echo "Esperando (máximo $WAIT_SECONDS s)..."
+echo; echo "Esperando hasta $WAIT_SECONDS s..."
 
 CHAT="" OFFSET=0 DEADLINE=$((SECONDS + WAIT_SECONDS))
 while [ -z "$CHAT" ] && [ "$SECONDS" -lt "$DEADLINE" ]; do
