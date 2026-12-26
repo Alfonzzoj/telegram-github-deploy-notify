@@ -57,8 +57,18 @@ case $KIND in
   *) die "tipo de chat no válido: usa private, group o channel." ;;
 esac
 
-read -rsp "Token del bot (no se verá al pegarlo): " BOT_TOKEN; echo
-[[ $BOT_TOKEN =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || die "el token no tiene un formato válido."
+cat <<'HELP'
+
+Paso 1 de 3: token del bot
+  Es la clave que te dio @BotFather al crear el bot. Para verla otra vez:
+  1. Abre https://t.me/BotFather y envía /mybots
+  2. Elige tu bot y pulsa "API Token"
+  Se parece a 123456789:ABCdef...
+  Si aún no tienes bot, envía /newbot a @BotFather.
+
+HELP
+read -rsp "Pega el token y pulsa Enter (no se verá): " BOT_TOKEN; echo
+[[ $BOT_TOKEN =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || die "eso no parece un token. Cópialo completo desde @BotFather: /mybots > tu bot > API Token."
 
 ME=$(tg getMe); require_ok "$ME"
 BOT=$(jq -r '.result.username' <<<"$ME")
@@ -66,7 +76,7 @@ BOT=$(jq -r '.result.username' <<<"$ME")
 # A one-time code makes sure we link the user's chat and not somebody else's
 CODE="vincular_$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')"
 
-echo; echo "Bot: @$BOT"
+echo; echo "Paso 2 de 3: vincular el chat con @$BOT"
 case $KIND in
   private)
     echo "Abre este enlace y pulsa Iniciar:"
@@ -100,7 +110,8 @@ done
 CHAT_ID=$(jq -r '.id' <<<"$CHAT")
 CHAT_NAME=$(jq -r '.title // .first_name // "chat" | gsub("[[:cntrl:]]"; "")' <<<"$CHAT")
 
-echo "Chat encontrado: $CHAT_NAME"
+echo; echo "Paso 3 de 3: guardar los secretos"
+echo "Chat encontrado: $CHAT_NAME. No tienes que copiar el chat ID."
 read -rp "¿Guardar BOT_TOKEN y CHAT_ID en $REPO? Reemplaza los que existan. [s/N] " ANSWER
 [[ $ANSWER =~ ^[sSyY]$ ]] || die "cancelado, no se guardó nada."
 

@@ -4,7 +4,7 @@
 
 1. Abre [@BotFather](https://t.me/BotFather) y envía `/setuserpic`.
 2. Elige tu bot.
-3. Envía la imagen como foto, no como archivo. Mejor cuadrada, porque Telegram la recorta en círculo.
+3. Envía una imagen cuadrada como foto, no como archivo. Telegram la recorta en círculo.
 
 Si quieres usar el logo de GitHub, consulta antes sus [normas de uso](https://github.com/logos).
 

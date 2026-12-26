@@ -27,7 +27,8 @@ PASO 1. Revisión
 
 PASO 2. Crear mi bot
 - Indícame que abra @BotFather, envíe /newbot, elija un nombre y un username que
-  termine en "bot", y guarde el token sin compartirlo.
+  termine en "bot", y copie el token que recibe.
+- Si ya tengo un bot, el token está en @BotFather: /mybots, elegir el bot, "API Token".
 
 PASO 3. Vincular el chat
 - Clona telegram-github-deploy-notify en una carpeta fuera de este repositorio.
@@ -35,6 +36,8 @@ PASO 3. Vincular el chat
 - No lo ejecutes tú: pide el token de forma interactiva. Dame el comando para que lo
   ejecute yo en mi propia terminal, con la ruta completa:
   ./setup.sh -r OWNER/REPO -t private|group|channel
+- Explícame que el script pide ese token, que obtiene el chat ID por su cuenta y que debo
+  responder "s" para guardar los secretos.
 - Cuando termine, comprueba con "gh secret list -R OWNER/REPO" que existen BOT_TOKEN
   y CHAT_ID. Ese comando solo muestra los nombres.
 

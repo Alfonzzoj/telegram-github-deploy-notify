@@ -1,6 +1,6 @@
 # telegram-github-deploy-notify
 
-Avisos de despliegue de GitHub Actions en Telegram: en un chat privado, un grupo o un canal.
+Avisa en Telegram cuando termina un despliegue de GitHub Actions. Funciona con chats privados, grupos y canales.
 
 <p align="center">
   <img src="docs/images/telegram-chat.png" width="48%" alt="Chat de Telegram en un iPhone con dos avisos del bot: un despliegue fallido y otro correcto, cada uno con repositorio, rama, autor, commit y enlace a la ejecución">
@@ -13,12 +13,9 @@ Avisos de despliegue de GitHub Actions en Telegram: en un chat privado, un grupo
 
 <p align="center"><sub>Simulación con datos de ejemplo.</sub></p>
 
-El icono es ✅ si el despliegue termina bien y ❌ si falla o se cancela.
+El mensaje lleva ✅ si el despliegue termina bien y ❌ si falla o se cancela.
 
-> [!IMPORTANT]
-> Este repositorio no incluye ningún bot compartido. Cada persona crea el suyo con [@BotFather](https://t.me/BotFather) y guarda su token en sus propios repositorios.
-
-**¿Usas un agente de IA?** Dale el texto de [prompt.md](prompt.md) y te guiará paso a paso.
+Necesitas tu propio bot de Telegram; este repositorio no incluye ninguno. Si prefieres que un agente de IA te guíe, pásale [prompt.md](prompt.md).
 
 ## Requisitos
 
@@ -26,13 +23,17 @@ El icono es ✅ si el despliegue termina bien y ❌ si falla o se cancela.
 - Permiso para administrar los secretos del repositorio de destino
 - `bash`, `curl`, [`jq`](https://jqlang.org) y [GitHub CLI](https://cli.github.com) con sesión iniciada (`gh auth login`)
 
-## Inicio rápido
+## Instalación
 
 ### 1. Crea tu bot
 
 1. Abre [@BotFather](https://t.me/BotFather) y envía `/newbot`.
 2. Elige un nombre y un username que termine en `bot`.
-3. Copia el token. **No lo compartas ni lo subas a un repositorio.**
+3. BotFather responde con el token, una clave parecida a `123456789:ABCdef...`. Cópialo; lo pide `setup.sh`.
+
+Si ya tienes un bot, envía `/mybots` a @BotFather, elígelo y pulsa **API Token**.
+
+Quien tenga el token controla el bot. No lo publiques.
 
 ### 2. Vincula el chat
 
@@ -42,13 +43,18 @@ cd telegram-github-deploy-notify
 ./setup.sh -r OWNER/REPO -t private
 ```
 
-El script te da un enlace, detecta el chat ID, envía un mensaje de prueba y guarda los secretos `BOT_TOKEN` y `CHAT_ID`. No tienes que copiar ningún ID.
+1. Pega el token del paso 1. No se ve al pegarlo.
+2. Vincula el chat según el destino:
 
-| Destino | Opción | Qué haces tú |
-| --- | --- | --- |
-| Chat privado | `-t private` | Abrir el enlace y pulsar **Iniciar** |
-| Grupo | `-t group` | Abrir el enlace y elegir el grupo |
-| Canal | `-t channel` | Añadir el bot como administrador y publicar el código que muestra el script |
+   | Destino | Opción | Qué hacer |
+   | --- | --- | --- |
+   | Chat privado | `-t private` | Abrir el enlace que muestra el script y pulsar **Iniciar** |
+   | Grupo | `-t group` | Abrir el enlace y elegir el grupo |
+   | Canal | `-t channel` | Añadir el bot como administrador y publicar el código que muestra el script |
+
+3. Responde `s` para guardar los secretos `BOT_TOKEN` y `CHAT_ID` en GitHub.
+
+El script obtiene el chat ID y envía un mensaje de prueba.
 
 ### 3. Añade el workflow
 
@@ -61,20 +67,18 @@ cp /ruta/a/telegram-github-deploy-notify/templates/telegram-notify.yml .github/w
 
 Sustituye el paso `Deploy` por tu despliegue y sube el cambio. Se ejecuta con cada push a `main` y también a mano desde **Actions → Telegram notify → Run workflow**.
 
-**¿Ya tienes un workflow de despliegue?** Copia solo el paso `Notificar a Telegram` al final de ese job y dale el permiso `contents: read`.
+Si ya tienes un workflow de despliegue, copia solo el paso `Notificar a Telegram` al final de ese job y dale el permiso `contents: read`.
 
 ## Más información
 
-- [Prompt para agentes de IA](prompt.md)
 - [Configuración manual](docs/manual.md): sin el script
 - [Personalización](docs/personalizacion.md): imagen del bot, mensaje, rama y destino
 - [Solución de problemas](docs/problemas.md)
 
 ## Seguridad
 
-- El token y el chat ID solo se guardan como secretos de GitHub.
-- El script lee el token sin mostrarlo y no lo escribe en disco.
-- Si el envío falla, el log muestra solo el motivo, nunca la respuesta completa.
+- El token y el chat ID se guardan como secretos de GitHub. El script no los escribe en disco.
+- Si el envío falla, el log muestra el motivo del error, sin el token ni el chat ID.
 - Si el token se filtra, revócalo en @BotFather con `/revoke` y ejecuta `setup.sh` otra vez.
 
 ## Licencia

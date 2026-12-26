@@ -1,6 +1,6 @@
 # Configuración manual
 
-Para configurar los avisos sin `setup.sh`. Primero [crea tu bot](../README.md#1-crea-tu-bot).
+Pasos para configurar los avisos sin `setup.sh`. Necesitas el [token de tu bot](../README.md#1-crea-tu-bot): en [@BotFather](https://t.me/BotFather), envía `/mybots`, elige el bot y pulsa **API Token**.
 
 ## 1. Prepara el chat
 
@@ -10,7 +10,7 @@ Para configurar los avisos sin `setup.sh`. Primero [crea tu bot](../README.md#1-
 
 ## 2. Obtén el chat ID
 
-Ejecuta esto en `bash` y pega el token cuando lo pida:
+Ejecuta esto en `bash` y pega el token del bot cuando lo pida:
 
 ```bash
 read -rsp "Token: " T; echo
@@ -23,7 +23,7 @@ El ID de un chat privado es positivo. El de un grupo o canal es negativo, y el s
 
 ## 3. Guarda los secretos
 
-Cada comando pide el valor sin mostrarlo:
+El primer comando pide el token y el segundo, el chat ID:
 
 ```bash
 gh secret set BOT_TOKEN -R OWNER/REPO
